@@ -1,0 +1,442 @@
+
+/* =========================
+   DASAR WEBSITE
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: #426887;
+  background:
+    radial-gradient(circle at 10% 10%, #ffffff 0, transparent 25%),
+    linear-gradient(135deg, #eaf7ff, #d6ebff, #eeeaff);
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-3px);
+  filter: brightness(1.04);
+}
+
+button:active:not(:disabled) {
+  transform: scale(.97);
+}
+
+button:focus-visible {
+  outline: 3px solid #75b9ed;
+  outline-offset: 4px;
+}
+
+/* =========================
+   PERPINDAHAN HALAMAN
+========================= */
+
+.screen {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 18px;
+  justify-content: center;
+  align-items: center;
+}
+
+.screen.active {
+  display: flex;
+  animation: screenAppear .55s ease;
+}
+
+@keyframes screenAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   KARTU UTAMA
+========================= */
+
+.panel {
+  width: min(750px, 100%);
+  padding: 38px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, .88);
+  border: 2px solid rgba(255, 255, 255, .9);
+  box-shadow: 0 18px 45px rgba(94, 153, 199, .17);
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+.small-label {
+  color: #7baed5;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 52px);
+  color: #5599c8;
+  margin: 18px 0;
+}
+
+h2 {
+  color: #619bc4;
+  margin-bottom: 18px;
+}
+
+p {
+  color: #718fa9;
+  line-height: 1.8;
+}
+
+.decoration {
+  font-size: 35px;
+  margin: 22px;
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* =========================
+   TOMBOL
+========================= */
+
+.main-btn {
+  background: linear-gradient(135deg, #8bc9f3, #719fe0);
+  color: white;
+  padding: 15px 30px;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 25px;
+  box-shadow: 0 7px 18px #82b5df55;
+}
+
+.secondary-btn {
+  background: #e3f2ff;
+  color: #6199c3;
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-weight: bold;
+  margin: 8px;
+}
+
+.main-btn:hover,
+.secondary-btn:hover {
+  box-shadow: 0 10px 22px #82b5df66;
+}
+
+/* =========================
+   PILIHAN LEVEL
+========================= */
+
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 28px;
+}
+
+.level-card {
+  background: linear-gradient(145deg, #f2f9ff, #e5f2ff);
+  border: 2px solid #d5eaff;
+  border-radius: 20px;
+  padding: 23px 12px;
+  color: #5d91bb;
+  font-weight: bold;
+  box-shadow: 0 5px 14px #9dc8e522;
+}
+
+.level-card span {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.level-card small {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: normal;
+}
+
+.level-card:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.level-card:not(:disabled):hover {
+  background: #dcefff;
+  border-color: #9bcdf1;
+}
+
+/* =========================
+   SOAL MATEMATIKA
+========================= */
+
+.progress-area {
+  margin: 22px 0;
+  background: #e5f1fc;
+  height: 12px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #83c8f2, #8c9ee8);
+  border-radius: 20px;
+  transition: width .5s ease;
+}
+
+.question-number {
+  color: #91b5d4;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.question {
+  font-size: 23px;
+  font-weight: bold;
+  color: #527fa5;
+  margin: 28px 0;
+  line-height: 1.5;
+}
+
+.answers {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.answer-btn {
+  background: #edf7ff;
+  border: 2px solid #d6eaff;
+  color: #527fa5;
+  border-radius: 16px;
+  padding: 18px 10px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.answer-btn:hover:not(:disabled) {
+  background: #dcefff;
+  border-color: #9bcdf1;
+}
+
+.answer-btn.correct {
+  background: #d9f6e9;
+  border-color: #8dd8b4;
+  color: #388c68;
+}
+
+.answer-btn.wrong {
+  background: #ffe8eb;
+  border-color: #f1a9b3;
+  color: #bd6471;
+}
+
+.answer-btn:disabled {
+  cursor: default;
+  transform: none;
+}
+
+.feedback {
+  min-height: 35px;
+  margin-top: 22px;
+  font-weight: bold;
+  color: #6199c3;
+}
+
+/* =========================
+   MENYEMBUNYIKAN ELEMEN
+========================= */
+
+.hidden {
+  display: none !important;
+}
+
+/* =========================
+   LEVEL CLEARED
+========================= */
+
+.clear-icon {
+  font-size: 78px;
+  animation: trophyBounce 1s ease-in-out infinite alternate;
+}
+
+@keyframes trophyBounce {
+  from {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  to {
+    transform: translateY(-13px) rotate(5deg);
+  }
+}
+
+.stars {
+  font-size: 35px;
+  letter-spacing: 10px;
+  margin: 22px;
+  animation: starGlow 1.5s infinite alternate;
+}
+
+@keyframes starGlow {
+  from {
+    opacity: .65;
+    transform: scale(.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* =========================
+   UCAPAN ULANG TAHUN
+========================= */
+
+.birthday-card {
+  background: linear-gradient(135deg, #f0f8ff, #e6eaff);
+  border: 1px solid #d8eaff;
+  border-radius: 25px;
+  padding: 30px 22px;
+  margin-top: 25px;
+  animation: screenAppear .8s ease;
+}
+
+.birthday-card h1 {
+  font-size: clamp(35px, 7vw, 48px);
+}
+
+.birthday-card h2 {
+  margin: 18px 0;
+}
+
+.birthday-card p {
+  margin: 16px 0;
+}
+
+/* =========================
+   LEVEL UP
+========================= */
+
+.final-title {
+  font-size: clamp(42px, 8vw, 68px);
+  color: #639ddd;
+  text-shadow: 3px 3px white;
+  animation: levelUpGlow 1.5s infinite alternate;
+}
+
+@keyframes levelUpGlow {
+  from {
+    text-shadow: 0 0 5px #a9d9ff;
+  }
+
+  to {
+    text-shadow: 0 0 25px #8dcaff, 0 0 40px #c7baff;
+  }
+}
+
+.final-level {
+  background: linear-gradient(135deg, #e4f3ff, #eeeaff);
+  border: 2px solid #d5eaff;
+  padding: 20px;
+  border-radius: 18px;
+  margin: 22px 0;
+  font-size: 21px;
+  font-weight: bold;
+  color: #6498c4;
+}
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti {
+  position: fixed;
+  top: -20px;
+  width: 10px;
+  height: 15px;
+  z-index: 100;
+  pointer-events: none;
+  animation: confettiFall 3.5s linear forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   RESPONSIVE HP
+========================= */
+
+@media (max-width: 550px) {
+  .panel {
+    padding: 25px 17px;
+  }
+
+  .level-grid,
+  .answers {
+    grid-template-columns: 1fr;
+  }
+
+  .question {
+    font-size: 19px;
+  }
+
+  .main-btn {
+    width: 100%;
+  }
+
+  .birthday-card {
+    padding: 23px 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

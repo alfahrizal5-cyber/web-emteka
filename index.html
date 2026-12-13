@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Final Challenge | Math</title>
+
+  <!-- Menghubungkan CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- MUSIK BACKGROUND -->
+  <audio id="bgMusic" loop>
+  <source src="music/lagu-ultah.mp3" type="audio/mpeg">
+</audio>
+
+
+  <section class="screen active" id="welcome">
+
+    <div class="panel">
+
+      <div class="small-label">
+        ✦ MATH ADVENTURE ✦
+      </div>
+
+      <div class="decoration">
+        ☁️ ♡ ✦ ୨୧
+      </div>
+
+      <h1>
+        Welcome to the Final Challenge!
+      </h1>
+
+      <p>
+        Selamat datang di tantangan akhir!
+
+        Siapkan dirimu untuk memasuki dunia
+        Math. Akan ada beberapa
+        tantangan matematika yang harus kamu
+        selesaikan untuk mencapai kemenangan.
+
+         Apakah kamu siap??
+      </p>
+
+      <div class="decoration">
+        🩵 📚 🧮
+      </div>
+
+      <button class="main-btn" onclick="startGame()">
+        MULAI TANTANGAN →
+      </button>
+
+      <p style="margin-top: 25px; font-size: 12px;">
+        ✧ Let's begin your adventure! ✧
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <section class="screen" id="levels">
+
+    <div class="panel">
+
+      <div class="small-label">
+        SELAMAT MENGERJAKAN
+      </div>
+
+      <h1>
+        Math  🎮
+      </h1>
+
+      <p>
+        Selamat mengerjakan, 1 level hanya berisi 2 soal 
+      </p>
+
+      <!-- Level dibuat otomatis oleh JavaScript -->
+      <div class="level-grid" id="levelGrid">
+      </div>
+
+      <button class="secondary-btn"
+        onclick="showScreen('welcome')">
+        ← Kembali
+      </button>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =========================
+       HALAMAN 3: SOAL
+  ========================== -->
+
+  <section class="screen" id="quiz">
+
+    <div class="panel">
+
+      <div class="small-label" id="levelName">
+        LEVEL 1
+      </div>
+
+      <h2 id="topicName">
+        Eksponen
+      </h2>
+
+      <!-- PROGRESS BAR -->
+      <div class="progress-area">
+
+        <div class="progress-bar" id="progressBar">
+        </div>
+
+      </div>
+
+      <!-- NOMOR SOAL -->
+      <div class="question-number" id="questionNumber">
+        QUESTION 1 / 2
+      </div>
+
+      <!-- PERTANYAAN -->
+      <div class="question" id="questionText">
+        Pertanyaan akan muncul di sini.
+      </div>
+
+      <!-- PILIHAN JAWABAN -->
+      <div class="answers" id="answers">
+      </div>
+
+      <!-- FEEDBACK -->
+      <div class="feedback" id="feedback">
+      </div>
+
+      <!-- TOMBOL SELANJUTNYA -->
+      <button class="main-btn hidden"
+        id="nextQuestion"
+        onclick="nextQuestion()">
+
+        SOAL BERIKUTNYA →
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =========================
+       HALAMAN 4: LEVEL CLEARED
+  ========================== -->
+
+  <section class="screen" id="levelClear">
+
+    <div class="panel">
+
+      <div class="clear-icon">
+        🏆
+      </div>
+
+      <div class="small-label">
+        MISSION COMPLETED
+      </div>
+
+      <h1>
+        LEVEL CLEARED!
+      </h1>
+
+      <div class="stars">
+        ⭐ ✨ ⭐
+      </div>
+
+      <p id="clearMessage">
+        Hebat! Kamu berhasil menyelesaikan
+        tantangan ᕙ( •̀ ᗜ •́ )ᕗ
+      </p>
+
+      <p style="margin-top: 15px;">
+        Keep going! Your next adventure awaits.
+      </p>
+
+      <button class="main-btn"
+        onclick="continueGame()">
+
+        LANJUTKAN →
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =========================
+       HALAMAN 5: BIRTHDAY
+  ========================== -->
+
+  <section class="screen" id="birthday">
+
+    <div class="panel">
+
+      <div class="small-label">
+        ✦ A SPECIAL MESSAGE FOR YOU ✦
+      </div>
+
+      <div class="decoration">
+        🎂 🩵 🎀
+      </div>
+
+      <h1>
+        One More Surprise!
+      </h1>
+
+      <p>
+        Kamu sudah berhasil melewati semua
+        tantangan matematika!
+
+        Buka hadiahnya(˶˃ ᵕ ˂˶)
+      </p>
+
+      <button class="main-btn"
+        onclick="openBirthday()">
+
+        Apa ya isinya?? 💌
+
+      </button>
+
+
+      <!-- PESAN ULANG TAHUN -->
+      <div class="birthday-card hidden"
+        id="birthdayMessage">
+
+        <div class="decoration">
+          13 Desember | Karina Setia Nur Andyni
+        </div>
+
+        <h1>
+          Happy Birthday!
+        </h1>
+
+        <h2>
+          Another Chapter Begins ✨
+        </h2>
+
+        <p>
+          Selamat ulang tahun!
+          
+          Semoga di usia yang baru ini,
+          kamu selalu diberikan kebahagiaan,
+          kesehatan, dan kemudahan dalam
+          setiap langkah yang kamu jalani ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧
+        </p>
+
+        <p>
+          Semoga semua impian dan cita-citamu
+          bisa tercapai satu per satu.
+
+          ga kerasa ya kak tiba tiba udah ulang tahun lagi:D
+        </p>
+
+        <p>
+          Tetap semangat belajar, terus
+          berkembang, dan jangan lupa
+          menikmati setiap prosesnya.
+
+          Kamu punya banyak kesempatan
+          untuk menciptakan cerita hebatmu
+          sendiri(˶ˆᗜˆ˵)
+        </p>
+
+        <h2>
+          Keep Shining and Keep Growing! 🩵
+        </h2>
+
+        <div class="decoration">
+          🎀 ✨ 🎂 ✨ 🎀
+        </div>
+
+      </div>
+
+
+      <!-- TOMBOL FINAL -->
+      <button class="main-btn hidden"
+        id="finalButton"
+        onclick="showFinal()">
+
+        COMPLETE THE ADVENTURE →
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =========================
+       HALAMAN 6: LEVEL UP
+  ========================== -->
+
+  <section class="screen" id="final">
+
+    <div class="panel">
+
+      <div class="small-label">
+        ✦ CONGRATULATIONS ✦
+      </div>
+
+      <div class="decoration">
+        👑 ✨ 🏆
+      </div>
+
+      <h1 class="final-title">
+        LEVEL UP!
+      </h1>
+
+      <div class="final-level">
+        PETUALANGAN BELUM BERAKHIR
+      </div>
+
+      <p>
+        YOU DID IT!
+
+        Semua tantangan telah berhasil
+        diselesaikan. Kamu sudah melewati
+        setiap level dan berhasil mencapai
+        garis akhir!
+        namun petualangan baru akan tetap menunggumu didepan sana 
+        semangat kak(˶ˆᗜˆ˵)
+      </p>
+
+      <div class="stars">
+        🌟 🩵 🌟
+      </div>
+
+      <h2>
+        Happy Birthday & Keep Leveling Up!
+      </h2>
+
+      <p>
+        Semoga perjalanan berikutnya
+        dipenuhi hal-hal baik, pengalaman
+        baru, dan banyak pencapaian hebat(˵ •̀ ᴗ - ˵ ) ✧
+      </p>
+
+      <p style="margin-top: 20px;">
+        Ada deh
+      </p>
+
+      <button class="secondary-btn"
+        onclick="restartGame()">
+
+        PLAY AGAIN ↻
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- MENGHUBUNGKAN JAVASCRIPT -->
+  <script src="script.js"></script>
+
+</body>
+</html>
